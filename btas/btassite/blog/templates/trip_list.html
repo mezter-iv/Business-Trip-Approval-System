@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trips</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <a href="{% url 'trip_purposes' %}" class="back-link">&larr; Back to purposes</a>
+
+    <h1>
+        {% if trips %}
+            Trips for "{{ trips.0.purpose.name }}"
+        {% else %}
+            Trips
+        {% endif %}
+    </h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Destination</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Urgency</th>
+                <th>Start date</th>
+                <th>End date</th>
+                <th>Contact</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trip in trips %}
+            <tr>
+                <td><a href="{% url 'trip_detail' trip.id %}">{{ trip.id }}</a></td>
+                <td>{{ trip.destination }}</td>
+                <td>{{ trip.description }}</td>
+                <td>{{ trip.get_status_display }}</td>
+                <td>{{ trip.get_urgency_display }}</td>
+                <td>{{ trip.start_date|date:"Y-m-d" }}</td>
+                <td>{{ trip.end_date|date:"Y-m-d" }}</td>
+                <td>{{ trip.contact }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8">No trips found for this purpose.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

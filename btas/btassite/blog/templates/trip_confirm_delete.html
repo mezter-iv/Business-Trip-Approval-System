@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Trip Request</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <a href="{% url 'business_trip' %}" class="back-link">&larr; Back to all trips</a>
+
+    <h1>Delete Trip Request</h1>
+
+    <p class="warning">Are you sure you want to delete this trip request? This action cannot be undone.</p>
+
+    <h2>Trip details</h2>
+    <ul>
+        <li><strong>Purpose:</strong> {{ trip.purpose.name }}</li>
+        <li><strong>Description:</strong> {{ trip.description }}</li>
+        <li><strong>Destination:</strong> {{ trip.destination }}</li>
+        <li><strong>Status:</strong> {{ trip.get_status_display }}</li>
+        <li><strong>Urgency:</strong> {{ trip.get_urgency_display }}</li>
+        <li><strong>Start date:</strong> {{ trip.start_date|date:"Y-m-d H:i" }}</li>
+        <li><strong>End date:</strong> {{ trip.end_date|date:"Y-m-d H:i" }}</li>
+        <li><strong>Contact:</strong> {{ trip.contact }}</li>
+    </ul>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn-delete">Yes, delete this request</button>
+        <a href="{% url 'business_trip' %}" class="btn-cancel">Cancel</a>
+    </form>
+
+</body>
+</html>

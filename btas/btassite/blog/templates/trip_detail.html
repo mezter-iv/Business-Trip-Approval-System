@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trip Detail — {{ trip.destination }}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <a href="{% url 'business_trip' %}" class="back-link">&larr; Back to all trips</a>
+
+    <h1>Trip to {{ trip.destination }}</h1>
+
+    <h2>Details</h2>
+    <ul>
+        <li><strong>Purpose:</strong> {{ trip.purpose.name }}</li>
+        <li><strong>Description:</strong> {{ trip.description }}</li>
+        <li><strong>Status:</strong> {{ trip.get_status_display }}</li>
+        <li><strong>Urgency:</strong> {{ trip.get_urgency_display }}</li>
+        <li><strong>Start date:</strong> {{ trip.start_date|date:"Y-m-d H:i" }}</li>
+        <li><strong>End date:</strong> {{ trip.end_date|date:"Y-m-d H:i" }}</li>
+        <li><strong>Contact:</strong> {{ trip.contact }}</li>
+        <li><strong>Created:</strong> {{ trip.creation_date|date:"Y-m-d H:i" }}</li>
+    </ul>
+
+    <h2>Comments</h2>
+    <ul>
+        {% for comment in trip.comments.all %}
+        <li>
+            <span class="comment-date">{{ comment.date|date:"Y-m-d H:i" }}</span>
+            — {{ comment.text }}
+        </li>
+        {% empty %}
+        <li>No comments yet.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Status history</h2>
+    <ul>
+        {% for entry in trip.status_history.all %}
+        <li>
+            <span class="comment-date">{{ entry.date|date:"Y-m-d H:i" }}</span>
+            — {{ entry.past_status }} &rarr; {{ entry.new_status }}
+        </li>
+        {% empty %}
+        <li>No status changes recorded.</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Comment</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <a href="{% url 'trip_detail' trip.id %}" class="back-link">&larr; Back to trip</a>
+
+    <h1>Add Comment</h1>
+
+    <ul class="trip-summary">
+        <li><strong>Destination:</strong> {{ trip.destination }}</li>
+        <li><strong>Status:</strong> {{ trip.get_status_display }}</li>
+    </ul>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-row">
+            <label for="text">Comment</label>
+            <textarea name="text" id="text" required></textarea>
+        </div>
+
+        <button type="submit">Add comment</button>
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page Not Found</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <div class="not-found">
+        <h1>Looks like you've found the doorway to the great nothing</h1>
+        <p>Sorry about that! Please visit our homepage to get where you need to go.</p>
+        <a href="{% url 'main' %}" class="btn-home">Take me there!</a>
+    </div>
+
+</body>
+</html>

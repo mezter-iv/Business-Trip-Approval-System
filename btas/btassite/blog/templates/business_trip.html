@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Business Trips</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+ 
+    <h1>Business Trips</h1>
+ 
+    <form method="get">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search description..."
+            value="{{ request.GET.q }}">
+ 
+        <select name="status">
+            <option value="">All statuses</option>
+            <option value="draft" {% if request.GET.status == "draft" %}selected{% endif %}>Draft</option>
+            <option value="pending" {% if request.GET.status == "pending" %}selected{% endif %}>Pending</option>
+            <option value="approved" {% if request.GET.status == "approved" %}selected{% endif %}>Approved</option>
+            <option value="rejected" {% if request.GET.status == "rejected" %}selected{% endif %}>Rejected</option>
+        </select>
+ 
+        <button type="submit">Filter</button>
+        <a href="{% url 'business_trip' %}">Reset</a>
+    </form>
+ 
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Purpose</th>
+                <th>Destination</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Urgency</th>
+                <th>Start date</th>
+                <th>End date</th>
+                <th>Contact</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trip in trips %}
+            <tr>
+                <td>{{ trip.id }}</td>
+                <td>{{ trip.purpose.name }}</td>
+                <td>{{ trip.destination }}</td>
+                <td>{{ trip.description }}</td>
+                <td>{{ trip.get_status_display }}</td>
+                <td>{{ trip.get_urgency_display }}</td>
+                <td>{{ trip.start_date|date:"Y-m-d" }}</td>
+                <td>{{ trip.end_date|date:"Y-m-d" }}</td>
+                <td>{{ trip.contact }}</td>
+                <td colspan="9">
+                    <a href="{% url 'trip_detail' trip.id %}">View Details</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="9">No trips found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+ 
+</body>
+</html>

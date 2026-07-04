@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trip Purposes</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <a href="{% url 'business_trip' %}" class="back-link">&larr; Back to all trips</a>
+
+    <h1>Trip Purposes</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Purpose</th>
+                <th>Trips</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for purpose in purposes %}
+            <tr>
+                <td>{{ purpose.name }}</td>
+                <td>{{ purpose.trip_count }}</td>
+                <td><a href="{% url 'trips_by_purpose' purpose.id %}">View trips</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">No trip purposes found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

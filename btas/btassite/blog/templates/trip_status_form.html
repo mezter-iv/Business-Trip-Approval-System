@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Change Trip Status</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <a href="{% url 'trip_detail' trip.id %}" class="back-link">&larr; Back to trip</a>
+
+    <h1>Change Trip Status</h1>
+
+    <ul class="trip-summary">
+        <li><strong>Destination:</strong> {{ trip.destination }}</li>
+        <li><strong>Current status:</strong> {{ trip.get_status_display }}</li>
+    </ul>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-row">
+            <label for="new_status">New status</label>
+            <select name="new_status" id="new_status">
+                {% for value, label in trip.Status.choices %}
+                <option value="{{ value }}" {% if value == trip.status %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit">Update status</button>
+    </form>
+
+</body>
+</html>

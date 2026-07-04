@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trip Requests</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+ 
+    <h1>Trip Request System</h1>
+    <p>Here you can create trip requests and track their status.</p>
+ 
+    <h2>Statistics</h2>
+    <ul>
+        <li>Total requests: {{ total_count }}</li>
+        <li>Draft: {{ draft_count }}</li>
+        <li>Pending: {{ pending_count }}</li>
+        <li>Approved: {{ approved_count }}</li>
+        <li>Rejected: {{ rejected_count }}</li>
+    </ul>
+ 
+    <h2>Sections</h2>
+    <ul>
+        <li><a href="{% url 'business_trip' %}">List of requests</a></li>
+        <li><a href="{% url 'create_trip' %}">Create a request</a></li>
+        <li><a href="{% url 'trip_purposes' %}">Trip purpose directory</a></li>
+    </ul>
+ 
+</body>
+</html>
